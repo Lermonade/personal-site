@@ -1,0 +1,35 @@
+<div class="spaceBackground">
+    <div class="spaceElements">
+        <!-- background elements -->
+    </div>
+
+    <div class="content">
+        <slot />
+    </div>
+</div>
+
+<style>
+    .spaceBackground {
+        position: relative;
+        width: 100%;
+        min-height: 100vh;
+        overflow: hidden;
+    }
+
+    .spaceElements {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .content {
+        position: relative;
+        z-index: 1;
+
+        width: 100%;
+        min-height: 100vh;
+
+        padding: 0px 512px;
+    }
+</style>
