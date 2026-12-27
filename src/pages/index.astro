@@ -1,10 +1,61 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import SpaceBackground from "../components/backgrounds/SpaceBackground.astro";
+
+import Window from "../components/windows/Window.astro";
+import WindowGrid from "../components/windows/WindowGrid.astro";
 ---
 
 <Layout>
     <SpaceBackground>
-        <h1>Home</h1>
+        <WindowGrid>
+
+            <Window name="Introduction"  width={2}>
+                <p>
+                    Hellooo!! I'm Silas, an aspiring Electrical Engineer @ Purdue!<br><br>
+                    I'm interested in Robotics, GNC, Embedded Controls, and SWE.
+                    I work on many projects, feel free to check them out below!<br><br>
+                    I also enjoy playing guitar, Minecraft, and learning yo-yo tricks.
+                    My favorite animals are owls🦉 and cats🐈.
+                </p>
+            </Window>
+
+            <Window name="Picture" width={1}>
+                <img class="picture" src="/images/picture.jpg" alt="My picture" />
+            </Window>
+
+            <style>
+                .picture {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                    border: 2px solid #000;
+                    filter: grayscale();
+                    transition: 0.1s;
+                }
+
+                .picture:hover {
+                    filter: none;
+                }
+            </style>
+
+			<Window name="What I'm Doing" width={1}>
+                <p>Coming Soon!</p>
+            </Window>
+
+			<Window name="Socials" width={1}>
+                <p>Coming Soon!</p>
+            </Window>
+
+            <Window name="Three-Body Simulation" width={1}>
+                <p>Coming Soon!</p>
+            </Window>
+
+            <Window name="Orbital Analysis Toolset (OATS)" width={3} height={2}>
+                <p>Coming Soon!</p>
+            </Window>
+
+		</WindowGrid>
     </SpaceBackground>
 </Layout>

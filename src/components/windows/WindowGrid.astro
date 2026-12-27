@@ -1,0 +1,14 @@
+<div class="window-grid">
+    <slot />
+</div>
+
+<style>
+    .window-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-rows: 250px;
+        gap: 16px;
+
+        width: 100%;
+    }
+</style>
