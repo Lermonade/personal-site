@@ -13,7 +13,7 @@ import WindowGrid from "../components/windows/WindowGrid.astro";
             <Window name="Introduction"  width={2}>
                 <p>
                     Hellooo!! I'm Silas, an aspiring Electrical Engineer @ Purdue!<br><br>
-                    I'm interested in Robotics, GNC, Embedded Controls, and SWE.
+                    I'm interested in Robotics, Aerospace GNC, Embedded Controls, and SWE.
                     I work on many projects, feel free to check them out below!<br><br>
                     I also enjoy playing guitar, Minecraft, and learning yo-yo tricks.
                     My favorite animals are owls🦉 and cats🐈.
@@ -41,18 +41,130 @@ import WindowGrid from "../components/windows/WindowGrid.astro";
             </style>
 
 			<Window name="What I'm Doing" width={1}>
-                <p>Coming Soon!</p>
+                <ul class="activities">
+                    <li>Studying EE @ Purdue</li>
+                    <li>GNC software for a propulsive lander</li>
+                    <li>Building a desktop space debris simulation</li>
+                    <li>Stereo vision research</li>
+                </ul>
             </Window>
 
+            <style>
+                .activities {
+                    list-style-type: square;
+                    padding-left: 20px;
+                    margin: 0;
+                }
+
+                .activities li {
+                    margin-bottom: 8px;
+                }
+            </style>
+
 			<Window name="Socials" width={1}>
+                <div class="socials">
+                    <a href="https://www.linkedin.com/in/silas-lovett" target="_blank" rel="noopener noreferrer">
+                        <img src="/images/logos/linkedin.svg" alt="LinkedIn" />
+                    </a>
+
+                    <a href="https://github.com/Lermonade" target="_blank" rel="noopener noreferrer">
+                        <img src="/images/logos/github.svg" alt="GitHub" />
+                    </a>
+
+                    <a href="https://www.instagram.com/silaslovettt/" target="_blank" rel="noopener noreferrer">
+                        <img src="/images/logos/instagram.svg" alt="Instagram" />
+                    </a>
+                </div>
+            </Window>
+
+            <style>
+                .socials {
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 16px;
+                }
+
+                .socials a {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+
+                    transition: 0.05s;
+                }
+
+                .socials a:hover {
+                    transform: scale(1.05);
+                }
+
+                .socials img {
+                    width: 48px;
+                    height: 48px;
+                    object-fit: contain;
+                }
+            </style>
+
+            <Window name="Quick Links" width={1}>
+                <div class="quickLinks">
+                    <a href="/Silas_Lovett_Resume.pdf" target="_blank">
+                        <span>Resume</span>
+                        <img class="arrow" src="/images/icons/arrow-right-short.svg" alt="" />
+                    </a>
+
+                    <a href="/portfolio">
+                        <span>Portfolio</span>
+                        <img class="arrow" src="/images/icons/arrow-right-short.svg" alt="" />
+                    </a>
+
+                    <a href="/contact">
+                        <span>Contact</span>
+                        <img class="arrow" src="/images/icons/arrow-right-short.svg" alt="" />
+                    </a>
+                </div>
+            </Window>
+
+            <style>
+                .quickLinks {
+                    width: 100%;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 16px;
+                }
+
+                .quickLinks a {
+                    width: 100%;
+                    flex-grow: 1;
+                    box-sizing: border-box;
+                    padding: 12px;
+                    border: 2px solid black;
+                    background: none;
+                    color: #000;
+                    text-decoration: none;
+
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+
+                    text-decoration: none;
+                }
+
+                .quickLinks .arrow {
+                    width: 24px;
+                    height: 24px;
+                    transform: scale(1.4);
+                    transition: transform 0.15s ease;
+                }
+
+                .quickLinks a:hover .arrow {
+                    transform: scale(1.4) translateX(5px);
+                }
+            </style>
+
+
+            <Window name="Orbital Analysis Toolset (OATS)" width={3} height={2}>
                 <p>Coming Soon!</p>
             </Window>
 
             <Window name="Three-Body Simulation" width={1}>
-                <p>Coming Soon!</p>
-            </Window>
-
-            <Window name="Orbital Analysis Toolset (OATS)" width={3} height={2}>
                 <p>Coming Soon!</p>
             </Window>
 
