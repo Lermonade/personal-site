@@ -27,10 +27,11 @@
         position: relative;
         z-index: 1;
 
-        width: calc(100% - 1024px);
-        max-width: 100%;
+        width: calc(100% - clamp(2rem, 45vw, 1024px));
+        max-width: 2816px;
         min-height: 100vh;
 
         margin: 0 auto;
+        box-sizing: border-box;
     }
 </style>

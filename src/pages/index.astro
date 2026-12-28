@@ -1,173 +1,247 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import SpaceBackground from "../components/backgrounds/SpaceBackground.astro";
+import ArrowButton from "../components/ArrowButton.astro";
 
 import Window from "../components/windows/Window.astro";
 import WindowGrid from "../components/windows/WindowGrid.astro";
 ---
 
 <Layout>
-    <SpaceBackground>
-        <WindowGrid>
+  <SpaceBackground>
+    <WindowGrid>
+      <Window name="Introduction" width={2}>
+        <p>
+          Hellooo!! I'm Silas, an aspiring Electrical Engineer @ Purdue!
+          <br />
+          <br />
+          I'm interested in Robotics, Aerospace GNC, Embedded Controls, and SWE.
+          I work on many projects, feel free to check them out below!
+          <br />
+          <br />I also enjoy playing guitar, Minecraft, and learning yo-yo
+          tricks. My favorite animals are owls🦉 and cats🐈.
+        </p>
+      </Window>
 
-            <Window name="Introduction"  width={2}>
-                <p>
-                    Hellooo!! I'm Silas, an aspiring Electrical Engineer @ Purdue!<br><br>
-                    I'm interested in Robotics, Aerospace GNC, Embedded Controls, and SWE.
-                    I work on many projects, feel free to check them out below!<br><br>
-                    I also enjoy playing guitar, Minecraft, and learning yo-yo tricks.
-                    My favorite animals are owls🦉 and cats🐈.
-                </p>
-            </Window>
+      <Window name="Picture" width={1}>
+        <img class="picture" src="/images/picture.jpg" alt="My picture" />
+      </Window>
 
-            <Window name="Picture" width={1}>
-                <img class="picture" src="/images/picture.jpg" alt="My picture" />
-            </Window>
+      <style>
+        .picture {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          border: 2px solid #000;
+          filter: grayscale(0%);
+          transition: 0.3s;
+        }
 
-            <style>
-                .picture {
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                    display: block;
-                    border: 2px solid #000;
-                    filter: grayscale();
-                    transition: 0.1s;
-                }
+        .picture:hover {
+          filter: none;
+        }
+      </style>
 
-                .picture:hover {
-                    filter: none;
-                }
-            </style>
+      <Window name="What I'm Doing" width={1}>
+        <ul class="activities">
+          <li>Studying EE @ Purdue</li>
+          <li>GNC software for a propulsive lander</li>
+          <li>Building a desktop space debris simulation</li>
+          <li>Stereo vision research</li>
+        </ul>
+      </Window>
 
-			<Window name="What I'm Doing" width={1}>
-                <ul class="activities">
-                    <li>Studying EE @ Purdue</li>
-                    <li>GNC software for a propulsive lander</li>
-                    <li>Building a desktop space debris simulation</li>
-                    <li>Stereo vision research</li>
-                </ul>
-            </Window>
+      <style>
+        .activities {
+          list-style-type: square;
+          padding-left: 20px;
+          margin: 0;
+        }
 
-            <style>
-                .activities {
-                    list-style-type: square;
-                    padding-left: 20px;
-                    margin: 0;
-                }
+        .activities li {
+          margin-bottom: 8px;
+        }
+      </style>
 
-                .activities li {
-                    margin-bottom: 8px;
-                }
-            </style>
+      <Window name="Socials" width={1}>
+        <div class="socials">
+          <a
+            href="https://www.linkedin.com/in/silas-lovett"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img src="/images/logos/linkedin.svg" alt="LinkedIn" />
+          </a>
 
-			<Window name="Socials" width={1}>
-                <div class="socials">
-                    <a href="https://www.linkedin.com/in/silas-lovett" target="_blank" rel="noopener noreferrer">
-                        <img src="/images/logos/linkedin.svg" alt="LinkedIn" />
-                    </a>
+          <a
+            href="https://github.com/Lermonade"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img src="/images/logos/github.svg" alt="GitHub" />
+          </a>
 
-                    <a href="https://github.com/Lermonade" target="_blank" rel="noopener noreferrer">
-                        <img src="/images/logos/github.svg" alt="GitHub" />
-                    </a>
+          <a
+            href="https://www.instagram.com/silaslovettt/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img src="/images/logos/instagram.svg" alt="Instagram" />
+          </a>
+        </div>
+      </Window>
 
-                    <a href="https://www.instagram.com/silaslovettt/" target="_blank" rel="noopener noreferrer">
-                        <img src="/images/logos/instagram.svg" alt="Instagram" />
-                    </a>
-                </div>
-            </Window>
+      <style>
+        .socials {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+        }
 
-            <style>
-                .socials {
-                    display: grid;
-                    grid-template-columns: repeat(3, 1fr);
-                    gap: 16px;
-                }
+        .socials a {
+          display: flex;
+          justify-content: center;
+          align-items: center;
 
-                .socials a {
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
+          transition: 0.05s;
+        }
 
-                    transition: 0.05s;
-                }
+        .socials a:hover {
+          transform: scale(1.05);
+        }
 
-                .socials a:hover {
-                    transform: scale(1.05);
-                }
+        .socials img {
+          width: 48px;
+          height: 48px;
+          object-fit: contain;
+        }
+      </style>
 
-                .socials img {
-                    width: 48px;
-                    height: 48px;
-                    object-fit: contain;
-                }
-            </style>
+      <Window name="Quick Links" width={1}>
+        <div class="quickLinks">
+          <ArrowButton
+            href="/Silas_Lovett_Resume.pdf"
+            text="Resume"
+            target="_blank"
+          />
 
-            <Window name="Quick Links" width={1}>
-                <div class="quickLinks">
-                    <a href="/Silas_Lovett_Resume.pdf" target="_blank">
-                        <span>Resume</span>
-                        <img class="arrow" src="/images/icons/arrow-right-short.svg" alt="" />
-                    </a>
+          <ArrowButton href="/portfolio" text="Portfolio" />
 
-                    <a href="/portfolio">
-                        <span>Portfolio</span>
-                        <img class="arrow" src="/images/icons/arrow-right-short.svg" alt="" />
-                    </a>
+          <ArrowButton href="/contact" text="Contact" />
+        </div>
+      </Window>
 
-                    <a href="/contact">
-                        <span>Contact</span>
-                        <img class="arrow" src="/images/icons/arrow-right-short.svg" alt="" />
-                    </a>
-                </div>
-            </Window>
+      <style>
+        .quickLinks {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+      </style>
 
-            <style>
-                .quickLinks {
-                    width: 100%;
-                    display: flex;
-                    flex-direction: column;
-                    gap: 16px;
-                }
+      <Window name="Orbital Analysis Toolset (OATS)" width={3} height={2}>
+        <div class="projectSpotlight">
+          <div class="projectSpotlightLeft">
+            <div class="topDescription">
+              <h1>OATS: an Orbital Analysis ToolSet</h1>
+              <p class="projectDesc">
+                I've been working on a custom-built orbital trajectory analysis
+                tool known as OATS. It is designed from the ground up to support
+                large object populations for orbital debris and constellation
+                modelling.
+              </p>
+              <ul class="features">
+                <li>Flexible, customizable panel-based UI</li>
+                <li>Optimized OpenGL visualizations</li>
+                <li>50,000+ objects directly editable</li>
+                <li>Project saving and loading</li>
+              </ul>
+            </div>
+            <ArrowButton href="/portfolio" text="Learn More" />
+          </div>
+          <div class="projectSpotlightRight">
+            <video class="projectPicture" autoplay muted loop playsinline>
+              <source src="/videos/EarthSunSide.mp4" type="video/mp4" />
+              Your browser does not support video playback.
+            </video>
+          </div>
+        </div>
+      </Window>
 
-                .quickLinks a {
-                    width: 100%;
-                    flex-grow: 1;
-                    box-sizing: border-box;
-                    padding: 12px;
-                    border: 2px solid black;
-                    background: none;
-                    color: #000;
-                    text-decoration: none;
+      <style>
+        .projectSpotlight {
+          width: 100%;
+          height: 100%;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
 
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
+        .projectSpotlightLeft {
+          width: 50%;
+          height: 100%;
+          padding-right: 32px;
+          padding-top: 8px;
+          padding-bottom: 2px;
 
-                    text-decoration: none;
-                }
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          align-items: flex-start;
+        }
 
-                .quickLinks .arrow {
-                    width: 24px;
-                    height: 24px;
-                    transform: scale(1.4);
-                    transition: transform 0.15s ease;
-                }
+        .projectSpotlightLeft .topDescription {
+          width: 100%;
+          height: auto;
 
-                .quickLinks a:hover .arrow {
-                    transform: scale(1.4) translateX(5px);
-                }
-            </style>
+          display: flex;
+          flex-direction: column;
+        }
 
+        .projectSpotlightLeft h1 {
+          line-height: 2.5rem;
+        }
 
-            <Window name="Orbital Analysis Toolset (OATS)" width={3} height={2}>
-                <p>Coming Soon!</p>
-            </Window>
+        .projectSpotlightLeft .projectDesc {
+          margin-top: 1.5rem;
+        }
 
-            <Window name="Three-Body Simulation" width={1}>
-                <p>Coming Soon!</p>
-            </Window>
+        .projectSpotlightLeft .features {
+          margin-top: 1rem;
+          padding-left: 20px;
+        }
 
-		</WindowGrid>
-    </SpaceBackground>
+        .projectSpotlightRight {
+          position: relative;
+          width: 50%;
+          height: 100%;
+          background-color: #000;
+          overflow: hidden;
+        }
+
+        .projectPicture {
+          position: absolute;
+          inset: 0;
+
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+
+          filter: grayscale(0%);
+          transition: filter 0.3s ease;
+        }
+
+        .projectSpotlightRight:hover .projectPicture {
+          filter: grayscale(0%);
+        }
+      </style>
+
+      <Window name="Three-Body Simulation" width={1}>
+        <p>Coming Soon!</p>
+      </Window>
+    </WindowGrid>
+  </SpaceBackground>
 </Layout>
