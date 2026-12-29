@@ -1,5 +1,10 @@
 ---
 import "../styles.css";
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+
+const isActive = (path: string) =>
+  currentPath === path || currentPath.startsWith(`${path}/`);
 ---
 
 <div class="navbar">
@@ -7,10 +12,18 @@ import "../styles.css";
     Silas Lovett
   </a>
   <div class="navlinks">
-    <a href="/portfolio">Portfolio</a>
-    <a href="/writeups">Writeups</a>
-    <a href="/blog">Blog</a>
-    <a href="/photos">Photos</a>
+    <a href="/portfolio" class={isActive("/portfolio") ? "active" : ""}>
+      Portfolio
+    </a>
+    <a href="/writeups" class={isActive("/writeups") ? "active" : ""}>
+      Writeups
+    </a>
+    <a href="/blog" class={isActive("/blog") ? "active" : ""}>
+      Blog
+    </a>
+    <a href="/photos" class={isActive("/photos") ? "active" : ""}>
+      Photos
+    </a>
   </div>
   <button
     class="menuButton"
@@ -62,11 +75,63 @@ import "../styles.css";
     gap: 24px;
   }
 
+  /* Navlinks + Hover effect */
   .navbar .navlinks a {
     font-size: 1.2rem;
+    position: relative;
   }
 
-  /* Mobile Nav */
+  /* ======================= Underline ======================= */
+  .navbar .navlinks a::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 2px;
+    background: #000;
+
+    transform: scaleX(0);
+    transform-origin: right;
+
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Moving right: enter from left */
+  .navbar .navlinks a[data-direction="right"]:not(.active):hover::after,
+  .navbar
+    .navlinks
+    a[data-direction="right"]:not(.active):focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Moving left: enter from right */
+  .navbar .navlinks a[data-direction="left"]:not(.active):hover::after,
+  .navbar .navlinks a[data-direction="left"]:not(.active):focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: right;
+  }
+
+  /* Moving right: exit toward right */
+  .navbar .navlinks a[data-direction="right"]:not(.active):not(:hover)::after {
+    transform-origin: right;
+  }
+
+  /* Moving left: exit toward left */
+  .navbar .navlinks a[data-direction="left"]:not(.active):not(:hover)::after {
+    transform-origin: left;
+  }
+
+  /* Permanently underline the active page */
+  .navbar .navlinks a.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* ======================= Mobile Nav ======================= */
   .menuButton {
     display: none;
 
@@ -132,6 +197,8 @@ import "../styles.css";
     transform: rotate(-45deg);
   }
 
+  /* Scaling */
+
   @media (max-width: 900px) {
     .navbar .navlinks {
       display: none;
@@ -159,6 +226,7 @@ import "../styles.css";
 </style>
 
 <script>
+  // Hamburger button
   document.addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) return;
 
@@ -169,5 +237,38 @@ import "../styles.css";
     const isPressed = button.getAttribute("aria-pressed") === "true";
 
     button.setAttribute("aria-pressed", String(!isPressed));
+  });
+
+  // Directional navigation underline
+  let lastX: number | null = null;
+  let direction: "left" | "right" = "right";
+
+  // Track pointer movement
+  document.addEventListener("pointermove", (event) => {
+    if (lastX !== null && event.clientX !== lastX) {
+      direction = event.clientX > lastX ? "right" : "left";
+    }
+
+    lastX = event.clientX;
+
+    // Update the currently hovered navigation link
+    if (!(event.target instanceof Element)) return;
+
+    const link = event.target.closest(".navlinks a");
+
+    if (link) {
+      link.setAttribute("data-direction", direction);
+    }
+  });
+
+  // Set direction when entering a navigation link
+  document.addEventListener("pointerover", (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    const link = event.target.closest(".navlinks a");
+
+    if (link) {
+      link.setAttribute("data-direction", direction);
+    }
   });
 </script>
