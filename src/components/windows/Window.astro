@@ -1,91 +1,89 @@
 ---
 interface Props {
-    name?: string;
-    width?: number;
-    height?: number;
-    decorated?: boolean;
+  name?: string;
+  width?: number;
+  height?: number;
+  decorated?: boolean;
 }
 
 const {
-    name = "Window",
-    width = 1,
-    height = 1,
-    decorated = true
+  name = "Window",
+  width = 1,
+  height = 1,
+  decorated = true,
 } = Astro.props;
 ---
 
 <div
-    class:list={[
-        "window",
-        { decorated }
-    ]}
-    style={`--windowWidth: ${width}; --windowHeight: ${height};`}
+  class:list={["window", { decorated }]}
+  data-width={width}
+  style={`--windowWidth: ${width}; --windowHeight: ${height};`}
 >
-    {decorated && (
-        <div class="windowHeader">
-            <span>{name}</span>
+  {decorated && (
+    <div class="windowHeader">
+      <span>{name}</span>
 
-            <div class="windowControls">
-                <span>_</span>
-                <span>□</span>
-                <span>×</span>
-            </div>
-        </div>
-    )}
-
-    <div class="windowContent">
-        <slot />
+      <div class="windowControls">
+        <span>_</span>
+        <span>□</span>
+        <span>×</span>
+      </div>
     </div>
+  )}
+
+  <div class="windowContent">
+    <slot />
+  </div>
 </div>
 
 <style>
-    .window {
-        grid-column: span var(--windowWidth);
-        grid-row: span var(--windowHeight);
+  .window {
+    grid-column: span var(--windowWidth);
+    grid-row: span var(--windowHeight);
 
-        min-width: 0;
-        min-height: 0;
+    min-width: 0;
+    min-height: 0;
 
-        display: flex;
-        flex-direction: column;
-    }
+    display: flex;
+    flex-direction: column;
+  }
 
-    .window.decorated {
-        border: 2px solid black;
-        background: white;
-    }
+  .window.decorated {
+    border: 2px solid black;
+    background: white;
+  }
 
-    .windowHeader {
-        height: 32px;
-        flex-shrink: 0;
-        background: #222;
-        color: white;
+  .windowHeader {
+    height: 32px;
+    flex-shrink: 0;
+    background: #222;
+    color: white;
 
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 
-        padding: 0 8px;
-    }
+    padding: 0 8px;
+  }
 
-    .windowControls {
-        display: flex;
-        gap: 8px;
-    }
+  .windowControls {
+    display: flex;
+    gap: 8px;
+  }
 
-    .windowContent {
-        min-width: 0;
-        min-height: 0;
-        padding: 16px;
-        flex: 1;
+  .windowContent {
+    min-width: 0;
+    min-height: 0;
+    padding: 16px;
+    flex: 1;
 
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-    }
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
 
-    .window:not(.decorated) .windowContent {
-        padding: 0;
-    }
+  .window:not(.decorated) .windowContent {
+    padding: 0;
+  }
 </style>

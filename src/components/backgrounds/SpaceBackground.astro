@@ -1,37 +1,49 @@
 <div class="spaceBackground">
-    <div class="spaceElements">
-        <!-- background elements -->
-    </div>
+  <div class="spaceElements"><!-- background elements --></div>
 
-    <div class="content">
-        <slot />
-    </div>
+  <div class="content">
+    <slot />
+  </div>
 </div>
 
 <style>
-    .spaceBackground {
-        position: relative;
-        width: 100%;
-        min-height: 100vh;
-        overflow: hidden;
-    }
+  .spaceBackground {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+  }
 
-    .spaceElements {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        z-index: 0;
-    }
+  .spaceElements {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
 
+  .content {
+    position: relative;
+    z-index: 1;
+
+    width: calc(100% - clamp(2rem, 45vw, 1024px));
+    max-width: 2816px;
+    min-height: 100vh;
+
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  /* Initial fast scaling */
+  @media (max-width: 1300px) {
     .content {
-        position: relative;
-        z-index: 1;
-
-        width: calc(100% - clamp(2rem, 45vw, 1024px));
-        max-width: 2816px;
-        min-height: 100vh;
-
-        margin: 0 auto;
-        box-sizing: border-box;
+      width: calc(100% - clamp(128px, calc(225vw - 2340px), 585px));
     }
+  }
+
+  /* Gradual slow scaling */
+  @media (max-width: 1200px) {
+    .content {
+      width: calc(100% - clamp(128px, calc(58vw - 336px), 360px));
+    }
+  }
 </style>

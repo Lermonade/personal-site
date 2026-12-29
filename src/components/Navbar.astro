@@ -12,6 +12,18 @@ import "../styles.css";
     <a href="/blog">Blog</a>
     <a href="/photos">Photos</a>
   </div>
+  <button
+    class="menuButton"
+    type="button"
+    aria-label="Toggle navigation menu"
+    aria-pressed="false"
+  >
+    <span class="menuIcon">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+  </button>
 </div>
 
 <style>
@@ -47,10 +59,115 @@ import "../styles.css";
     justify-content: flex-end;
     align-items: center;
 
-    gap: 32px;
+    gap: 24px;
   }
 
   .navbar .navlinks a {
     font-size: 1.2rem;
   }
+
+  /* Mobile Nav */
+  .menuButton {
+    display: none;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    align-items: center;
+    justify-content: center;
+  }
+
+  .menuIcon {
+    position: relative;
+    display: block;
+    width: 40px;
+    height: 30px;
+  }
+
+  .menuIcon span {
+    position: absolute;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: #000;
+    border-radius: 2px;
+
+    transition:
+      top 0.25s ease,
+      transform 0.25s ease,
+      opacity 0.15s ease;
+  }
+
+  .menuIcon span:nth-child(1) {
+    top: 0;
+  }
+
+  .menuIcon span:nth-child(2) {
+    top: 13px;
+  }
+
+  .menuIcon span:nth-child(3) {
+    top: 26px;
+  }
+
+  .menuButton[aria-pressed="true"] .menuIcon span:nth-child(1) {
+    top: 10px;
+    transform: rotate(45deg);
+  }
+
+  .menuButton[aria-pressed="true"] .menuIcon span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  .menuButton[aria-pressed="true"] .menuIcon span:nth-child(3) {
+    top: 10px;
+    transform: rotate(-45deg);
+  }
+
+  @media (max-width: 900px) {
+    .navbar .navlinks {
+      display: none;
+    }
+
+    .menuButton {
+      display: flex;
+      flex-shrink: 0;
+    }
+  }
+
+  /* Begin scaling at 1300px */
+  @media (max-width: 1300px) {
+    .navbar {
+      padding: 0 clamp(64px, calc(112.5vw - 1170px), 292.5px);
+    }
+  }
+
+  /* Continue scaling toward 800px */
+  @media (max-width: 1200px) {
+    .navbar {
+      padding: 0 clamp(64px, calc(29vw - 168px), 180px);
+    }
+  }
 </style>
+
+<script>
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    const button = event.target.closest(".menuButton");
+
+    if (!(button instanceof HTMLButtonElement)) return;
+
+    const isPressed = button.getAttribute("aria-pressed") === "true";
+
+    button.setAttribute("aria-pressed", String(!isPressed));
+  });
+</script>

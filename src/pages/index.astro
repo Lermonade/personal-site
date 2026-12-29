@@ -11,17 +11,34 @@ import WindowGrid from "../components/windows/WindowGrid.astro";
   <SpaceBackground>
     <WindowGrid>
       <Window name="Introduction" width={2}>
-        <p>
-          Hellooo!! I'm Silas, an aspiring Electrical Engineer @ Purdue!
-          <br />
-          <br />
-          I'm interested in Robotics, Aerospace GNC, Embedded Controls, and SWE.
-          I work on many projects, feel free to check them out below!
-          <br />
-          <br />I also enjoy playing guitar, Minecraft, and learning yo-yo
-          tricks. My favorite animals are owls🦉 and cats🐈.
-        </p>
+        <div class="introduction">
+          <p>Hellooo!! I'm Silas, an aspiring Electrical Engineer @ Purdue!</p>
+
+          <p>
+            I'm interested in Robotics, Aerospace GNC, Embedded Controls, SWE,
+            and (of course) space debris. In my free time I work on many side
+            projects, feel free to check them out below!
+          </p>
+
+          <p>
+            I also enjoy playing guitar, Minecraft, and learning yo-yo tricks.
+            My favorite animals are owls🦉 and cats🐈.
+          </p>
+        </div>
       </Window>
+
+      <style>
+        .introduction {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          gap: 0.6rem;
+        }
+
+        .introduction p {
+          margin: 0;
+        }
+      </style>
 
       <Window name="Picture" width={1}>
         <img class="picture" src="/images/picture.jpg" alt="My picture" />
@@ -152,11 +169,13 @@ import WindowGrid from "../components/windows/WindowGrid.astro";
                 large object populations for orbital debris and constellation
                 modelling.
               </p>
+              <p class="includes">Current Features:</p>
               <ul class="features">
                 <li>Flexible, customizable panel-based UI</li>
                 <li>Optimized OpenGL visualizations</li>
-                <li>50,000+ objects directly editable</li>
+                <li>50,000+ directly editable objects</li>
                 <li>Project saving and loading</li>
+                <li>Color themes and layout management</li>
               </ul>
             </div>
             <ArrowButton href="/portfolio" text="Learn More" />
@@ -209,20 +228,23 @@ import WindowGrid from "../components/windows/WindowGrid.astro";
         }
 
         .projectSpotlightLeft .features {
-          margin-top: 1rem;
           padding-left: 20px;
+        }
+
+        .projectSpotlightLeft .includes {
+          margin-top: 1rem;
         }
 
         .projectSpotlightRight {
           position: relative;
           width: 50%;
           height: 100%;
-          background-color: #000;
           overflow: hidden;
+          padding-left: 32px;
         }
 
         .projectPicture {
-          position: absolute;
+          position: relative;
           inset: 0;
 
           width: 100%;

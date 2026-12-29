@@ -1,10 +1,132 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import SpaceBackground from "../../components/backgrounds/SpaceBackground.astro";
+import ArrowButton from "../../components/ArrowButton.astro";
+
+import Window from "../../components/windows/Window.astro";
+import WindowGrid from "../../components/windows/WindowGrid.astro";
 ---
 
 <Layout>
-    <SpaceBackground>
-        <h1>Portfolio</h1>
-    </SpaceBackground>
+  <SpaceBackground>
+    <WindowGrid>
+      <Window name="Introduction" width={2}>
+        <div class="introduction">
+          <p>
+            I'm an intended Electrical Engineering student at Purdue exploring
+            the fields of Robotics, Aerospace GNC, and Embedded Controls. I have
+            6+ years of experience in Software Engineering and I love creative,
+            unique projects and challenging problems.
+          </p>
+
+          <p>
+            Some of my past work includes 3D space debris simulations, embedded
+            throttle valve controls for a propulsive lander, and being a webdev
+            lead for a nonprofit organization. Feel free to connect, I love
+            meeting new people!
+          </p>
+        </div>
+      </Window>
+
+      <style>
+        .introduction {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          gap: 0.6rem;
+        }
+
+        .introduction p {
+          margin: 0;
+        }
+      </style>
+
+      <Window name="Socials" width={1}>
+        <div class="socials">
+          <a
+            href="https://www.linkedin.com/in/silas-lovett"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img src="/images/logos/linkedin.svg" alt="LinkedIn" />
+          </a>
+
+          <a
+            href="https://github.com/Lermonade"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img src="/images/logos/github.svg" alt="GitHub" />
+          </a>
+
+          <a
+            href="https://www.instagram.com/silaslovettt/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img src="/images/logos/instagram.svg" alt="Instagram" />
+          </a>
+        </div>
+      </Window>
+
+      <style>
+        .socials {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+        }
+
+        .socials a {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+          transition: 0.05s;
+        }
+
+        .socials a:hover {
+          transform: scale(1.05);
+        }
+
+        .socials img {
+          width: 48px;
+          height: 48px;
+          object-fit: contain;
+        }
+      </style>
+
+      <Window name="Purdue Space Program: Active Controls" width={2}>
+        <p>PSP AC</p>
+      </Window>
+
+      <Window name="Awards and Honors" width={1} height={2}>
+        <ul class="activities">
+          <li>Mechanics Award, Intuitive Machines (SEFH 2026)</li>
+          <li>Naval Science Award, Office of Naval Research (SEFH 2026)</li>
+          <li>Science Explorers Award, Amentum (SEFH 2026)</li>
+          <li>1st Place, Lockheed Martin Codequest Houston (2025)</li>
+          <li>STEM Leaders Choice Award (SEFH 2026)</li>
+          <li>Nova Spotlight Award (SEFH 2025/2026)</li>
+          <li>2nd Place in Physics and Astronomy (SEFH 2025)</li>
+          <!--<li>Global Nominee, NASA Space Apps 2025</li>-->
+        </ul>
+      </Window>
+
+      <style>
+        .activities {
+          list-style-type: square;
+          padding-left: 20px;
+          margin: 0;
+        }
+
+        .activities li {
+          margin-bottom: 8px;
+        }
+      </style>
+
+      <Window name="Space Debris Simulation" width={2}>
+        <p>Space debris simulation</p>
+      </Window>
+    </WindowGrid>
+  </SpaceBackground>
 </Layout>
