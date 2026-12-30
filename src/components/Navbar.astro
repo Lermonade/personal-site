@@ -40,6 +40,23 @@ const isActive = (path: string) =>
       <span></span>
     </span>
   </button>
+  <div class="mobileNavWindow" aria-hidden="true">
+    <a href="/portfolio" class={isActive("/portfolio") ? "active" : ""}>
+      Portfolio
+    </a>
+    <a href="/projects" class={isActive("/projects") ? "active" : ""}>
+      Projects
+    </a>
+    <a href="/writeups" class={isActive("/writeups") ? "active" : ""}>
+      Writeups
+    </a>
+    <a href="/blog" class={isActive("/blog") ? "active" : ""}>
+      Blog
+    </a>
+    <a href="/photos" class={isActive("/photos") ? "active" : ""}>
+      Photos
+    </a>
+  </div>
 </div>
 
 <style>
@@ -53,39 +70,50 @@ const isActive = (path: string) =>
     display: flex;
     justify-content: space-between;
     align-items: center;
+
+    position: relative;
+    z-index: 100;
   }
 
   .navbar a {
     color: #000;
-    font-size: 1.5rem;
     cursor: pointer;
     text-decoration: none;
   }
 
   .navbar .homeLink {
+    font-size: 1.5rem;
     letter-spacing: -0.025rem;
   }
 
   .navbar .navlinks {
-    display: block;
-    width: auto;
-    height: auto;
-
     display: flex;
     justify-content: flex-end;
     align-items: center;
-
     gap: 24px;
   }
 
-  /* Navlinks + Hover effect */
-  .navbar .navlinks a {
+  /* Desktop and mobile navigation links */
+  .navbar .navlinks a,
+  .navbar .mobileNavWindow a {
     font-size: 1.2rem;
     position: relative;
   }
 
+  .navbar .mobileNavWindow a {
+    display: inline-block;
+    width: auto;
+    height: auto;
+    padding: 0;
+
+    line-height: 1.2;
+    white-space: nowrap;
+    flex-grow: 0;
+  }
+
   /* ======================= Underline ======================= */
-  .navbar .navlinks a::after {
+  .navbar .navlinks a::after,
+  .navbar .mobileNavWindow a::after {
     content: "";
     position: absolute;
 
@@ -104,37 +132,49 @@ const isActive = (path: string) =>
 
   /* Moving right: enter from left */
   .navbar .navlinks a[data-direction="right"]:not(.active):hover::after,
-  .navbar
-    .navlinks
-    a[data-direction="right"]:not(.active):focus-visible::after {
+  .navbar .mobileNavWindow a[data-direction="right"]:not(.active):hover::after {
     transform: scaleX(1);
     transform-origin: left;
   }
 
   /* Moving left: enter from right */
   .navbar .navlinks a[data-direction="left"]:not(.active):hover::after,
-  .navbar .navlinks a[data-direction="left"]:not(.active):focus-visible::after {
+  .navbar .mobileNavWindow a[data-direction="left"]:not(.active):hover::after {
     transform: scaleX(1);
     transform-origin: right;
   }
 
   /* Moving right: exit toward right */
-  .navbar .navlinks a[data-direction="right"]:not(.active):not(:hover)::after {
+  .navbar .navlinks a[data-direction="right"]:not(.active):not(:hover)::after,
+  .navbar
+    .mobileNavWindow
+    a[data-direction="right"]:not(.active):not(:hover)::after {
     transform-origin: right;
   }
 
   /* Moving left: exit toward left */
-  .navbar .navlinks a[data-direction="left"]:not(.active):not(:hover)::after {
+  .navbar .navlinks a[data-direction="left"]:not(.active):not(:hover)::after,
+  .navbar
+    .mobileNavWindow
+    a[data-direction="left"]:not(.active):not(:hover)::after {
     transform-origin: left;
   }
 
-  /* Permanently underline the active page */
-  .navbar .navlinks a.active::after {
+  /* Keyboard focus */
+  .navbar .navlinks a:not(.active):focus-visible::after,
+  .navbar .mobileNavWindow a:not(.active):focus-visible::after {
     transform: scaleX(1);
     transform-origin: left;
   }
 
-  /* ======================= Mobile Nav ======================= */
+  /* Active page */
+  .navbar .navlinks a.active::after,
+  .navbar .mobileNavWindow a.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* ======================= Mobile Nav Button ======================= */
   .menuButton {
     display: none;
 
@@ -200,7 +240,56 @@ const isActive = (path: string) =>
     transform: rotate(-45deg);
   }
 
-  /* Scaling */
+  /* ======================= Mobile Nav Window ======================= */
+
+  .mobileNavWindow {
+    display: none;
+
+    position: absolute;
+    top: 100%;
+    right: 0;
+
+    width: 256px;
+    height: 250px;
+
+    box-sizing: border-box;
+
+    background: white;
+    border-bottom: 2px solid black;
+    border-top: 2px solid black;
+    border-left: 2px solid black;
+
+    padding-right: 32px;
+
+    /* Always use flex when displayed */
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 12px;
+
+    transform: translateX(calc(100% + 2px));
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+      transform 0.3s ease,
+      visibility 0s linear 0.3s;
+
+    z-index: 100;
+  }
+
+  /* Open state */
+  .navbar.menuOpen .mobileNavWindow {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+
+    transition:
+      transform 0.3s ease,
+      visibility 0s;
+  }
+
+  /* ======================= Scaling ======================= */
 
   @media (max-width: 900px) {
     .navbar .navlinks {
@@ -210,6 +299,10 @@ const isActive = (path: string) =>
     .menuButton {
       display: flex;
       flex-shrink: 0;
+    }
+
+    .navbar .mobileNavWindow {
+      display: flex;
     }
   }
 
@@ -238,8 +331,17 @@ const isActive = (path: string) =>
     if (!(button instanceof HTMLButtonElement)) return;
 
     const isPressed = button.getAttribute("aria-pressed") === "true";
+    const newState = !isPressed;
 
-    button.setAttribute("aria-pressed", String(!isPressed));
+    button.setAttribute("aria-pressed", String(newState));
+
+    const navbar = button.closest(".navbar");
+
+    navbar?.classList.toggle("menuOpen", newState);
+
+    navbar
+      ?.querySelector(".mobileNavWindow")
+      ?.setAttribute("aria-hidden", String(!newState));
   });
 
   // Directional navigation underline
@@ -257,7 +359,7 @@ const isActive = (path: string) =>
     // Update the currently hovered navigation link
     if (!(event.target instanceof Element)) return;
 
-    const link = event.target.closest(".navlinks a");
+    const link = event.target.closest(".navlinks a, .mobileNavWindow a");
 
     if (link) {
       link.setAttribute("data-direction", direction);
