@@ -12,12 +12,21 @@ import WindowGrid from "../components/windows/WindowGrid.astro";
     <WindowGrid>
       <Window name="Introduction" width={2}>
         <div class="introduction">
-          <p>Hellooo!! I'm Silas, an aspiring Electrical Engineer @ Purdue!</p>
+          <div class="header">
+            <h3>PERSONNEL RECORD // 01</h3>
+            <h3>ID [849262] | VER. 001</h3>
+          </div>
+          <hr />
+          <div class="title">
+            <h2>Hellooo!! I'm Silas Lovett,</h2>
+          </div>
+          <!--<p>Hellooo!! I'm Silas, an aspiring Electrical Engineer @ Purdue!</p>-->
 
-          <p>
-            I'm interested in Robotics, Aerospace GNC, Embedded Controls, SWE,
-            and (of course) space debris. In my free time I work on many side
-            projects, feel free to check them out below!
+          <p class="paragraph">
+            An aspiring Electrical Engineer @ Purdue interested in Robotics,
+            Aerospace GNC, Embedded Controls, SWE, and (of course) space debris.
+            In my free time I work on many side projects, feel free to check
+            them out below!
           </p>
 
           <p>
@@ -30,13 +39,52 @@ import WindowGrid from "../components/windows/WindowGrid.astro";
       <style>
         .introduction {
           width: 100%;
+          height: 100%;
           display: flex;
           flex-direction: column;
-          gap: 0.6rem;
+          justify-content: flex-start;
+          align-items: flex-start;
+          /*gap: 0.6rem;*/
+        }
+
+        .introduction .header {
+          width: 100%;
+          height: auto;
+
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+        }
+
+        .introduction .header h3 {
+          font-size: 0.6rem;
+          font-family: "JetBrains Mono", monospace;
+          font-weight: 800;
+
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+
+        .introduction .title {
+          width: 100%;
+          height: auto;
+
+          margin-top: 0.6rem;
+          margin-bottom: 0.4rem;
+
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
         }
 
         .introduction p {
-          margin: 0;
+          font-size: 0.8rem;
+        }
+
+        .introduction .paragraph {
+          margin-bottom: 0.5rem;
         }
       </style>
 
@@ -60,24 +108,142 @@ import WindowGrid from "../components/windows/WindowGrid.astro";
         }
       </style>
 
-      <Window name="What I'm Doing" width={1}>
-        <ul class="activities">
+      <Window name="Current Tasks" width={1}>
+        <!--<ul class="activities">
           <li>Studying EE @ Purdue</li>
           <li>GNC software for a propulsive lander</li>
           <li>Building a desktop space debris simulation</li>
           <li>Stereo vision research</li>
-        </ul>
+        </ul>-->
+        <div class="activities">
+          <a class="row">
+            <h2>01</h2>
+            <div class="stack">
+              <h4>PRCS_EDU ■■■■■■■■■■■■■■■■■■■■■■■■</h4>
+              <h3>Studying EE @ Purdue</h3>
+            </div>
+          </a>
+          <a class="row">
+            <h2>02</h2>
+            <div class="stack">
+              <h4>PRCS_LDR ■■■■■■■■■■■■■■■■■■■■■■■■</h4>
+              <h3>Propulsive Lander GNC</h3>
+            </div>
+          </a>
+          <a class="row">
+            <h2>03</h2>
+            <div class="stack">
+              <h4>PRCS_SDS ■■■■■■■■■■■■■■■■■■■■■■■■</h4>
+              <h3>Space Debris Simulation</h3>
+            </div>
+          </a>
+          <a class="row">
+            <h2>04</h2>
+            <div class="stack">
+              <h4>PRCS_VIP ■■■■■■■■■■■■■■■■■■■■■■■■</h4>
+              <h3>Stereo Vision Research</h3>
+            </div>
+          </a>
+        </div>
       </Window>
 
       <style>
         .activities {
-          list-style-type: square;
-          padding-left: 20px;
-          margin: 0;
+          width: 100%;
+          height: 100%;
+
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: flex-start;
+
+          gap: 8px;
         }
 
-        .activities li {
-          margin-bottom: 8px;
+        .row {
+          width: 100%;
+          height: auto;
+
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+
+          cursor: pointer;
+
+          text-decoration: none;
+        }
+
+        .row h2 {
+          height: 40px;
+          aspect-ratio: 1;
+          background-color: #000;
+          color: #fff;
+
+          font-family: "JetBrains Mono", monospace;
+
+          font-size: 1.5rem;
+
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+          margin-right: 8px;
+
+          transition: 0.05s;
+        }
+
+        .row:hover h2 {
+          background-color: #fff;
+          color: #000;
+          border: 3px solid #000;
+          margin-right: 12px;
+        }
+
+        .row .stack {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: flex-start;
+        }
+
+        .row h4 {
+          font-size: 0.6rem;
+          font-family: "JetBrains Mono", monospace;
+          font-weight: 800;
+
+          margin-bottom: -2px;
+
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+
+        .row h3 {
+          font-family: "JetBrains Mono", monospace;
+          letter-spacing: -0.05rem;
+
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+
+        /*.activities {
+              list-style-type: square;
+              padding-left: 20px;
+              margin: 0;
+            }
+
+            .activities li {
+              margin-bottom: 8px;
+            }*/
+      </style>
+
+      <Window name="Navigation Chart" width={1}>
+        <div class="navWindow"></div>
+      </Window>
+
+      <style>
+        .navWindow {
+          height: 100%;
+          width: 100%;
         }
       </style>
 
@@ -88,7 +254,15 @@ import WindowGrid from "../components/windows/WindowGrid.astro";
             target="_blank"
             rel="noopener noreferrer"
           >
-            <img src="/images/logos/linkedin.svg" alt="LinkedIn" />
+            <div class="left">
+              <img src="/images/logos/linkedin.svg" alt="LinkedIn" />
+              <h3>Linkedin</h3>
+            </div>
+            <img
+              class="linkImg"
+              src="/images/icons/square-arrow-up-right-exit.svg"
+              alt="Arrow"
+            />
           </a>
 
           <a
@@ -96,7 +270,15 @@ import WindowGrid from "../components/windows/WindowGrid.astro";
             target="_blank"
             rel="noopener noreferrer"
           >
-            <img src="/images/logos/github.svg" alt="GitHub" />
+            <div class="left">
+              <img src="/images/logos/github.svg" alt="GitHub" />
+              <h3>Github</h3>
+            </div>
+            <img
+              class="linkImg"
+              src="/images/icons/square-arrow-up-right-exit.svg"
+              alt="Arrow"
+            />
           </a>
 
           <a
@@ -104,38 +286,96 @@ import WindowGrid from "../components/windows/WindowGrid.astro";
             target="_blank"
             rel="noopener noreferrer"
           >
-            <img src="/images/logos/instagram.svg" alt="Instagram" />
+            <div class="left">
+              <img src="/images/logos/instagram.svg" alt="Instagram" />
+              <h3>Instagram</h3>
+            </div>
+            <img
+              class="linkImg"
+              src="/images/icons/square-arrow-up-right-exit.svg"
+              alt="Arrow"
+            />
+          </a>
+
+          <a
+            href="/Silas_Lovett_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="left">
+              <img src="/images/icons/scroll-text.svg" alt="Instagram" />
+              <h3>Resume</h3>
+            </div>
+            <img
+              class="linkImg"
+              src="/images/icons/square-arrow-up-right-exit.svg"
+              alt="Arrow"
+            />
           </a>
         </div>
       </Window>
 
       <style>
         .socials {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 16px;
+          height: 100%;
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-start;
+          align-items: flex-start;
         }
 
         .socials a {
+          width: 100%;
           display: flex;
-          justify-content: center;
+          justify-content: space-between;
           align-items: center;
 
+          text-decoration: none;
+
+          transition: 0.05s;
+
+          padding: 4px 0px;
+          border-bottom: 1px solid #000;
+        }
+
+        .socials a:nth-child(1) {
+          border-top: 1px solid #000;
+        }
+
+        .socials a .left {
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+          gap: 8px;
           transition: 0.05s;
         }
 
-        .socials a:hover {
-          transform: scale(1.05);
+        .socials a:hover .left {
+          gap: 11px;
+        }
+
+        .socials a .left h3 {
+          text-decoration: none;
+          color: #000;
         }
 
         .socials img {
-          width: 48px;
-          height: 48px;
+          width: 20px;
+          height: 20px;
           object-fit: contain;
+        }
+
+        .socials a .linkimg {
+          transition: 0.05s;
+        }
+
+        .socials a:hover .linkImg {
+          transform: scale(1.2);
         }
       </style>
 
-      <Window name="Quick Links" width={1}>
+      {/*<Window name="Quick Links" width={1}>
         <div class="quickLinks">
           <ArrowButton
             href="/Silas_Lovett_Resume.pdf"
@@ -147,7 +387,7 @@ import WindowGrid from "../components/windows/WindowGrid.astro";
 
           <ArrowButton href="/contact" text="Contact" />
         </div>
-      </Window>
+      </Window>*/}
 
       <style>
         .quickLinks {

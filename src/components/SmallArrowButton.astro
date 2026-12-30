@@ -1,0 +1,53 @@
+---
+interface Props {
+  href: string;
+  text: string;
+  target?: string;
+  maxWidth?: string;
+}
+
+const { href, text, target, maxWidth = "none" } = Astro.props;
+---
+
+<a
+  class="arrowButton"
+  href={href}
+  target={target}
+  rel={target === "_blank" ? "noopener noreferrer" : undefined}
+  style={`--max-width: ${maxWidth}`}
+>
+  <span>{text}</span>
+
+  <img class="arrow" src="/images/icons/arrow-right-short.svg" alt="" />
+</a>
+
+<style>
+  .arrowButton {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    max-width: var(--max-width);
+    box-sizing: border-box;
+    padding: 3px 8px;
+
+    font-size: 0.8rem;
+
+    border: 2px solid black;
+    background: none;
+    color: #000;
+    text-decoration: none;
+  }
+
+  .arrow {
+    width: 18px;
+    height: 18px;
+    transform: scale(1.4);
+    transition: transform 0.15s ease;
+  }
+
+  .arrowButton:hover .arrow {
+    transform: scale(1.4) translateX(5px);
+  }
+</style>
