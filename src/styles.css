@@ -72,3 +72,14 @@ a {
 h3 {
   font-size: 0.9rem;
 }
+
+h4 {
+  font-size: 0.6rem;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 800;
+
+  letter-spacing: -0.025rem;
+
+  white-space: nowrap;
+  flex-shrink: 0;
+}
