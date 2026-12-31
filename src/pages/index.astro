@@ -10,6 +10,7 @@ import WindowGrid from "../components/windows/WindowGrid.astro";
 <Layout>
   <SpaceBackground>
     <WindowGrid>
+      <!-- Desktop Introduction -->
       <Window name="Introduction" width={2}>
         <div class="introduction">
           <div class="header">
@@ -22,6 +23,31 @@ import WindowGrid from "../components/windows/WindowGrid.astro";
           </div>
           <!--<p>Hellooo!! I'm Silas, an aspiring Electrical Engineer @ Purdue!</p>-->
 
+          <p class="paragraph">
+            An aspiring Electrical Engineer @ Purdue interested in Robotics,
+            Aerospace GNC, Embedded Controls, SWE, and (of course) space debris.
+            In my free time I work on many side projects, feel free to check
+            them out below!
+          </p>
+
+          <p>
+            I also enjoy playing guitar, Minecraft, and learning yo-yo tricks.
+            My favorite animals are owls🦉 and cats🐈.
+          </p>
+        </div>
+      </Window>
+
+      <!-- Mobile Introduction -->
+      <Window name="Introduction" width={1} height={1}>
+        <div class="introduction mobile-only">
+          <div class="header">
+            <h3>PERSONNEL RECORD // 01</h3>
+          </div>
+          <hr />
+          <div class="title">
+            <h2>Hellooo!! I'm Silas Lovett,</h2>
+          </div>
+          <div class="spacer"></div>
           <p class="paragraph">
             An aspiring Electrical Engineer @ Purdue interested in Robotics,
             Aerospace GNC, Embedded Controls, SWE, and (of course) space debris.
@@ -73,10 +99,16 @@ import WindowGrid from "../components/windows/WindowGrid.astro";
           margin-top: 0.6rem;
           margin-bottom: 0.4rem;
 
+          line-height: 1.7rem;
+
           display: flex;
           flex-direction: row;
           justify-content: space-between;
           align-items: center;
+        }
+
+        .introduction .spacer {
+          height: 0.3rem;
         }
 
         .introduction p {
@@ -85,6 +117,17 @@ import WindowGrid from "../components/windows/WindowGrid.astro";
 
         .introduction .paragraph {
           margin-bottom: 0.5rem;
+        }
+
+        /* Hide mobile introduction outside phone layout */
+        :global(.window:has(.mobile-only)) {
+          display: none;
+        }
+
+        @media (max-width: 600px) {
+          :global(.window:has(.mobile-only)) {
+            display: flex;
+          }
         }
       </style>
 
