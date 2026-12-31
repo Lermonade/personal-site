@@ -263,7 +263,7 @@ import SmallArrowButton from "../../components/SmallArrowButton.astro";
         }
 
         .spotlight .content .spacer {
-          height: 1.5rem;
+          height: 100%;
           width: 100%;
         }
 
@@ -398,38 +398,33 @@ import SmallArrowButton from "../../components/SmallArrowButton.astro";
       </Window>
 
       <Window name="Skills" width={1} height={2}>
-        <div class="activities">
-          <div class="activity">
-            <h3>Mechanics Award</h3>
-            <h4>Intuitive Machines, SEFH 2026</h4>
+        <div class="skills">
+          <h3>Top Languages</h3>
+          <div class="skill">
+            <h3>C++</h3>
+            <h3>Javascript</h3>
+            <h3>Python</h3>
+            <h3>MATLAB</h3>
+            <h3>HTML & CSS</h3>
+            <h3>Java</h3>
           </div>
-          <div class="activity">
-            <h3>Naval Science Award</h3>
-            <h4>Office of Naval Research, SEFH 2026</h4>
+          <h3>Frameworks and Libraries</h3>
+          <div class="skill">
+            <h3>Qt</h3>
+            <h3>React / Tailwind CSS</h3>
+            <h3>JavaFX</h3>
+            <h3>Astro</h3>
+            <h3>ROS2 Humble</h3>
+            <h3>OpenGL / WebGL</h3>
+            <h3>OpenCV</h3>
           </div>
-          <div class="activity">
-            <h3>Science Explorers Award</h3>
-            <h4>Amentum, SEFH 2026</h4>
-          </div>
-          <div class="activity">
-            <h3>STEM Leaders Choice Award</h3>
-            <h4>SEFH 2026</h4>
-          </div>
-          <div class="activity">
-            <h3>Nova Spotlight Award</h3>
-            <h4>North Houston Space Society, SEFH 2026</h4>
-          </div>
-          <div class="activity">
-            <h3>1st Place in Houston</h3>
-            <h4>Lockheed Martin Codequest, 2025</h4>
-          </div>
-          <div class="activity">
-            <h3>2nd Place in Houston</h3>
-            <h4>Physics and Astronomy, SEFH 2026</h4>
-          </div>
-          <div class="activity">
-            <h3>Global Nominee</h3>
-            <h4>NASA Space Apps 2025</h4>
+          <h3>Technical Areas</h3>
+          <div class="skill">
+            <h3>Hardware-In-The-Loop</h3>
+            <h3>Embedded Systems</h3>
+            <h3>Simulation and Modelling</h3>
+            <h3>Software Architecture</h3>
+            <h3>Orbit Mechanics</h3>
           </div>
         </div>
       </Window>
@@ -445,7 +440,7 @@ import SmallArrowButton from "../../components/SmallArrowButton.astro";
           margin-bottom: 8px;
         }*/
 
-        .activities {
+        .skills {
           width: 100%;
           height: 100%;
 
@@ -455,11 +450,27 @@ import SmallArrowButton from "../../components/SmallArrowButton.astro";
           align-items: flex-start;
         }
 
-        .activities .activity {
+        .skills h3 {
+          margin-top: 10px;
+          font-weight: 700;
+        }
+
+        .skills h3:nth-child(1) {
+          margin-top: 0px;
+        }
+
+        .skills .skill {
           height: auto;
           width: 100%;
-          padding: 8px 0px;
-          border-bottom: 2px solid #000;
+          padding: 0px 12px;
+          margin-top: 4px;
+          border-left: 2px solid #000;
+        }
+
+        .skills .skill h3 {
+          margin-top: 0px;
+          font-weight: 500;
+          font-size: 0.8rem;
         }
 
         .activities .activity:nth-child(1) {
@@ -573,10 +584,31 @@ import SmallArrowButton from "../../components/SmallArrowButton.astro";
           <div class="imageBox">
             <img
               class="picture"
-              src="/images/oats_spotlight.png"
+              src="/images/spaceday_spotlight.jpg"
               alt="My picture"
             />
           </div>
+          <h3>Purdue Space Day</h3>
+          <p>
+            In October 2026 I volunteered for Purdue Space Day for the first
+            time. I was assigned to the orbit simulator team, and I helped the
+            students test their acceleration ramps with a trampoline-based
+            gravity simulator.
+          </p>
+          <p class="bottomParagraph">
+            It was a very fun experience, so I expect to volunteer next year as
+            well. I love the sticker designs as well, they are very fun to
+            collect.
+          </p>
+
+          <div class="spacer" />
+
+          <SmallArrowButton
+            href="https://engineering.purdue.edu/PurdueSpaceDay"
+            text="Event Website"
+            maxWidth="140px"
+            target="_blank"
+          />
         </div>
       </Window>
 
@@ -605,7 +637,7 @@ import SmallArrowButton from "../../components/SmallArrowButton.astro";
           overflow: hidden;
           height: auto;
           width: 100%;
-          aspect-ratio: 1;
+          aspect-ratio: 1.5;
           flex-shrink: 0;
           border: 2px solid #000;
         }
@@ -618,6 +650,23 @@ import SmallArrowButton from "../../components/SmallArrowButton.astro";
 
         .volunteering .picture:hover {
           transform: scale(1.25);
+        }
+
+        .volunteering h3 {
+          font-size: 1rem;
+          margin-top: 1.25rem;
+          margin-bottom: 0.5rem;
+          font-weight: 700;
+
+          letter-spacing: -0.025rem;
+        }
+
+        .volunteering .spacer {
+          height: 100%;
+        }
+
+        .volunteering .bottomParagraph {
+          margin-top: 0.4rem;
         }
       </style>
 
