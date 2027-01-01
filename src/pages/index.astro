@@ -5,6 +5,12 @@ import ArrowButton from "../components/ArrowButton.astro";
 
 import Window from "../components/windows/Window.astro";
 import WindowGrid from "../components/windows/WindowGrid.astro";
+
+import ThreeCanvas from "../components/three_js/ThreeJSCanvas.astro";
+import ThreeSphere from "../components/three_js/ThreeSphere.astro";
+import ThreeRing from "../components/three_js/ThreeRing.astro";
+import OrbitCamera from "../components/three_js/OrbitCamera.astro";
+import NavigationChart from "../components/three_js/Scenes/NavigationChart.astro";
 ---
 
 <Layout>
@@ -281,14 +287,17 @@ import WindowGrid from "../components/windows/WindowGrid.astro";
             }*/
       </style>
 
-      <Window name="Navigation Chart" width={1}>
-        <div class="navWindow"></div>
+      <Window name="Navigation Chart" width={1} padding={false}>
+        <div class="graphicsBox">
+          <NavigationChart />
+        </div>
       </Window>
 
       <style>
-        .navWindow {
+        .graphicsBox {
           height: 100%;
           width: 100%;
+          border-top: 2px solid #fff;
         }
       </style>
 

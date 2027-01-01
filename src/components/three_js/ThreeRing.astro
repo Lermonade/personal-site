@@ -1,0 +1,160 @@
+---
+interface Props {
+  radius?: number;
+  color?: string;
+  lineWidth?: number;
+  segments?: number;
+}
+
+const {
+  radius = 2,
+  color = "#ffffff",
+  lineWidth = 2,
+  segments = 128,
+} = Astro.props;
+---
+
+<div
+  hidden
+  data-three-ring
+  data-radius={radius}
+  data-color={color}
+  data-line-width={lineWidth}
+  data-segments={segments}
+></div>
+
+<script>
+  import * as THREE from "three";
+
+  import { Line2 } from "three/addons/lines/Line2.js";
+  import { LineGeometry } from "three/addons/lines/LineGeometry.js";
+  import { LineMaterial } from "three/addons/lines/LineMaterial.js";
+
+  type ThreeContext = {
+    scene: THREE.Scene;
+    renderer: THREE.WebGLRenderer;
+  };
+
+  type ThreeContainer = HTMLElement & {
+    __three?: ThreeContext;
+  };
+
+  function initializeRings() {
+    const elements =
+      document.querySelectorAll<HTMLElement>("[data-three-ring]");
+
+    elements.forEach((element) => {
+      if (element.dataset.initialized === "true") return;
+
+      const container = element.closest<ThreeContainer>(
+        "[data-three-container]",
+      );
+
+      if (!container) return;
+
+      element.dataset.initialized = "true";
+
+      let context: ThreeContext | undefined;
+      let ring: Line2 | undefined;
+      let geometry: LineGeometry | undefined;
+      let material: LineMaterial | undefined;
+      let resizeObserver: ResizeObserver | undefined;
+
+      // Initial setup
+      const setup = (event?: Event) => {
+        context =
+          (event as CustomEvent<ThreeContext> | undefined)?.detail ??
+          container.__three;
+
+        if (!context || ring) return;
+
+        const radius = Number(element.dataset.radius ?? 2);
+        const segments = Math.max(
+          3,
+          Math.floor(Number(element.dataset.segments ?? 128)),
+        );
+
+        // Generate circular points
+        const points: THREE.Vector3[] = [];
+
+        for (let i = 0; i <= segments; i++) {
+          const angle = (i / segments) * Math.PI * 2;
+
+          points.push(
+            new THREE.Vector3(
+              radius * Math.cos(angle),
+              0,
+              radius * Math.sin(angle),
+            ),
+          );
+        }
+
+        // Create line geometry
+        geometry = new LineGeometry();
+        geometry.setFromPoints(points);
+
+        // Create line material
+        material = new LineMaterial({
+          color: element.dataset.color ?? "#ffffff",
+          linewidth: Number(element.dataset.lineWidth ?? 2),
+          worldUnits: false,
+        });
+
+        // Update screen-space line resolution
+        const resize = () => {
+          if (!material) return;
+
+          const width = container.clientWidth;
+          const height = container.clientHeight;
+
+          if (width === 0 || height === 0) return;
+
+          material.resolution.set(width, height);
+        };
+
+        resizeObserver = new ResizeObserver(resize);
+        resizeObserver.observe(container);
+
+        resize();
+
+        // Create ring
+        ring = new Line2(geometry, material);
+        ring.computeLineDistances();
+
+        context.scene.add(ring);
+      };
+
+      // Cleanup
+      const dispose = () => {
+        if (ring && context) {
+          context.scene.remove(ring);
+        }
+
+        resizeObserver?.disconnect();
+
+        geometry?.dispose();
+        material?.dispose();
+
+        ring = undefined;
+        geometry = undefined;
+        material = undefined;
+        context = undefined;
+        resizeObserver = undefined;
+
+        container.removeEventListener("three:ready", setup);
+        container.removeEventListener("three:dispose", dispose);
+
+        delete element.dataset.initialized;
+      };
+
+      container.addEventListener("three:ready", setup);
+      container.addEventListener("three:dispose", dispose);
+
+      // Handle an already initialized scene
+      setup();
+    });
+  }
+
+  initializeRings();
+  document.addEventListener("astro:page-load", initializeRings);
+</script>

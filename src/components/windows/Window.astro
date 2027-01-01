@@ -4,6 +4,7 @@ interface Props {
   width?: number;
   height?: number;
   decorated?: boolean;
+  padding?: boolean;
 }
 
 const {
@@ -11,6 +12,7 @@ const {
   width = 1,
   height = 1,
   decorated = true,
+  padding = true,
 } = Astro.props;
 ---
 
@@ -31,7 +33,7 @@ const {
     </div>
   )}
 
-  <div class="windowContent">
+  <div class:list={["windowContent", { paddedContent: padding }]}>
     <slot />
   </div>
 </div>
@@ -66,9 +68,6 @@ const {
     padding: 0 8px;
   }
 
-  .windowName {
-  }
-
   .windowControls {
     display: flex;
     gap: 8px;
@@ -77,8 +76,8 @@ const {
   .windowContent {
     min-width: 0;
     min-height: 0;
-    padding: 16px;
     flex: 1;
+    box-sizing: border-box;
 
     display: flex;
     flex-direction: column;
@@ -86,7 +85,7 @@ const {
     align-items: center;
   }
 
-  .window:not(.decorated) .windowContent {
-    padding: 0;
+  .paddedContent {
+    padding: 16px;
   }
 </style>

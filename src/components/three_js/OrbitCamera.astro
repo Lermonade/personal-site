@@ -1,0 +1,129 @@
+---
+interface Props {
+  minDistance?: number;
+  maxDistance?: number;
+  enablePan?: boolean;
+  target?: [number, number, number];
+  initialPosition?: [number, number, number];
+}
+
+const {
+  minDistance = 2,
+  maxDistance = 50,
+  enablePan = true,
+  target = [0, 0, 0],
+  initialPosition = [0, 0, 5],
+} = Astro.props;
+---
+
+<div
+  hidden
+  data-orbit-camera
+  data-min-distance={minDistance}
+  data-max-distance={maxDistance}
+  data-enable-pan={enablePan}
+  data-target-x={target[0]}
+  data-target-y={target[1]}
+  data-target-z={target[2]}
+  data-position-x={initialPosition[0]}
+  data-position-y={initialPosition[1]}
+  data-position-z={initialPosition[2]}
+></div>
+
+<script>
+  import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+  import type * as THREE from "three";
+
+  type ThreeContext = {
+    camera: THREE.PerspectiveCamera;
+    renderer: THREE.WebGLRenderer;
+  };
+
+  type ThreeContainer = HTMLElement & {
+    __three?: ThreeContext;
+  };
+
+  function initializeOrbitCameras() {
+    const elements = document.querySelectorAll<HTMLElement>(
+      "[data-orbit-camera]",
+    );
+
+    elements.forEach((element) => {
+      if (element.dataset.initialized === "true") return;
+
+      const container = element.closest<ThreeContainer>(
+        "[data-three-container]",
+      );
+
+      if (!container) return;
+
+      element.dataset.initialized = "true";
+
+      let controls: OrbitControls | undefined;
+
+      // Initial setup
+      const setup = (event?: Event) => {
+        const context =
+          (event as CustomEvent<ThreeContext> | undefined)?.detail ??
+          container.__three;
+
+        if (!context || controls) return;
+
+        // Set initial camera position
+        context.camera.position.set(
+          Number(element.dataset.positionX),
+          Number(element.dataset.positionY),
+          Number(element.dataset.positionZ),
+        );
+
+        controls = new OrbitControls(
+          context.camera,
+          context.renderer.domElement,
+        );
+
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+
+        controls.enablePan = element.dataset.enablePan === "true";
+
+        controls.minDistance = Number(element.dataset.minDistance);
+        controls.maxDistance = Number(element.dataset.maxDistance);
+
+        controls.target.set(
+          Number(element.dataset.targetX),
+          Number(element.dataset.targetY),
+          Number(element.dataset.targetZ),
+        );
+
+        controls.update();
+      };
+
+      // Animation loop
+      const update = () => {
+        controls?.update();
+      };
+
+      // Cleanup
+      const dispose = () => {
+        controls?.dispose();
+        controls = undefined;
+
+        container.removeEventListener("three:ready", setup);
+        container.removeEventListener("three:frame", update);
+        container.removeEventListener("three:dispose", dispose);
+
+        delete element.dataset.initialized;
+      };
+
+      container.addEventListener("three:ready", setup);
+      container.addEventListener("three:frame", update);
+      container.addEventListener("three:dispose", dispose);
+
+      // Handle an already initialized scene
+      setup();
+    });
+  }
+
+  initializeOrbitCameras();
+  document.addEventListener("astro:page-load", initializeOrbitCameras);
+</script>

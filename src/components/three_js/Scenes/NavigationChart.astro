@@ -1,0 +1,106 @@
+---
+import ThreeCanvas from "../ThreeJSCanvas.astro";
+import OrbitCamera from "../OrbitCamera.astro";
+import ThreeSphere from "../ThreeSphere.astro";
+import ThreeRing from "../ThreeRing.astro";
+
+// Configuration
+const background = "#000000";
+const sphereColor = "#FFFFFF";
+const ringColor = "#FFFFFF";
+const spherePosition: [number, number, number] = [0, 0, 0];
+
+const sphereBobAmplitude = 0.1;
+const sphereBobSpeed = 2;
+---
+
+<ThreeCanvas background={background}>
+  <OrbitCamera
+    minDistance={5}
+    initialPosition={[-8, 3, -8]}
+    enablePan={false}
+  />
+
+  <ThreeSphere radius={1} color={sphereColor} position={spherePosition} />
+
+  <ThreeRing radius={4} color={ringColor} />
+  <ThreeRing radius={6} color={ringColor} />
+  <ThreeRing radius={10} color={ringColor} />
+  <ThreeRing radius={12} color={ringColor} />
+  <ThreeRing radius={14} color={ringColor} />
+
+  <div
+    hidden
+    data-navigation-chart
+    data-bob-amplitude={sphereBobAmplitude}
+    data-bob-speed={sphereBobSpeed}
+  ></div>
+</ThreeCanvas>
+
+<script>
+  import type * as THREE from "three";
+
+  type ThreeSphereElement = HTMLElement & {
+    __threeObject?: THREE.Mesh;
+  };
+
+  function initializeNavigationCharts() {
+    const charts = document.querySelectorAll<HTMLElement>(
+      "[data-navigation-chart]",
+    );
+
+    charts.forEach((chart) => {
+      if (chart.dataset.initialized === "true") return;
+
+      const container = chart.closest<HTMLElement>("[data-three-container]");
+
+      if (!container) return;
+
+      chart.dataset.initialized = "true";
+
+      let planet: THREE.Mesh | undefined;
+      let initialY = 0;
+
+      // Animation loop
+      const update = (event: Event) => {
+        // Get sphere reference
+        if (!planet) {
+          const sphereElement = container.querySelector<ThreeSphereElement>(
+            "[data-three-sphere]",
+          );
+
+          planet = sphereElement?.__threeObject;
+
+          if (!planet) return;
+
+          initialY = planet.position.y;
+        }
+
+        const { elapsedTime } = (event as CustomEvent<{ elapsedTime: number }>)
+          .detail;
+
+        const amplitude = Number(chart.dataset.bobAmplitude);
+        const speed = Number(chart.dataset.bobSpeed);
+
+        // Update planet position
+        planet.position.y =
+          initialY + amplitude * Math.sin(elapsedTime * speed);
+      };
+
+      // Cleanup
+      const dispose = () => {
+        container.removeEventListener("three:frame", update);
+        container.removeEventListener("three:dispose", dispose);
+
+        planet = undefined;
+        delete chart.dataset.initialized;
+      };
+
+      container.addEventListener("three:frame", update);
+      container.addEventListener("three:dispose", dispose);
+    });
+  }
+
+  initializeNavigationCharts();
+  document.addEventListener("astro:page-load", initializeNavigationCharts);
+</script>

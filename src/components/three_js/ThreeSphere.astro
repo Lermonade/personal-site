@@ -1,0 +1,135 @@
+---
+interface Props {
+  radius?: number;
+  color?: string;
+  widthSegments?: number;
+  heightSegments?: number;
+  position?: [number, number, number];
+}
+
+const {
+  radius = 1,
+  color = "#ffffff",
+  widthSegments = 32,
+  heightSegments = 16,
+  position = [0, 0, 0],
+} = Astro.props;
+---
+
+<div
+  hidden
+  data-three-sphere
+  data-radius={radius}
+  data-width-segments={widthSegments}
+  data-height-segments={heightSegments}
+  data-x={position[0]}
+  data-y={position[1]}
+  data-z={position[2]}
+  data-color={color}
+></div>
+
+<script>
+  import * as THREE from "three";
+
+  type ThreeSphereElement = HTMLElement & {
+    __threeObject?: THREE.Mesh;
+  };
+
+  type ThreeContext = {
+    scene: THREE.Scene;
+  };
+
+  type ThreeContainer = HTMLElement & {
+    __three?: ThreeContext;
+  };
+
+  function initializeSpheres() {
+    const elements = document.querySelectorAll<HTMLElement>(
+      "[data-three-sphere]",
+    );
+
+    elements.forEach((element) => {
+      if (element.dataset.initialized === "true") return;
+
+      const container = element.closest<ThreeContainer>(
+        "[data-three-container]",
+      );
+
+      if (!container) return;
+
+      element.dataset.initialized = "true";
+
+      let context: ThreeContext | undefined;
+      let sphere: THREE.Mesh | undefined;
+      let geometry: THREE.SphereGeometry | undefined;
+      let material: THREE.MeshNormalMaterial | undefined;
+
+      // Initial setup
+      const setup = (event?: Event) => {
+        context =
+          (event as CustomEvent<ThreeContext> | undefined)?.detail ??
+          container.__three;
+
+        if (!context || sphere) return;
+
+        const radius = Number(element.dataset.radius ?? 1);
+        const widthSegments = Number(element.dataset.widthSegments ?? 32);
+        const heightSegments = Number(element.dataset.heightSegments ?? 16);
+
+        geometry = new THREE.SphereGeometry(
+          radius,
+          widthSegments,
+          heightSegments,
+        );
+
+        material = new THREE.MeshBasicMaterial({
+          color: element.dataset.color ?? "#ffffff",
+        });
+
+        sphere = new THREE.Mesh(geometry, material);
+
+        sphere.position.set(
+          Number(element.dataset.x ?? 0),
+          Number(element.dataset.y ?? 0),
+          Number(element.dataset.z ?? 0),
+        );
+
+        // Expose mesh to parent components
+        (element as ThreeSphereElement).__threeObject = sphere;
+
+        context.scene.add(sphere);
+      };
+
+      // Cleanup
+      const dispose = () => {
+        if (sphere && context) {
+          context.scene.remove(sphere);
+        }
+
+        geometry?.dispose();
+        material?.dispose();
+
+        sphere = undefined;
+        geometry = undefined;
+        material = undefined;
+        context = undefined;
+
+        container.removeEventListener("three:ready", setup);
+        container.removeEventListener("three:dispose", dispose);
+
+        delete (element as ThreeSphereElement).__threeObject;
+
+        delete element.dataset.initialized;
+      };
+
+      container.addEventListener("three:ready", setup);
+      container.addEventListener("three:dispose", dispose);
+
+      // Handle an already initialized scene
+      setup();
+    });
+  }
+
+  initializeSpheres();
+  document.addEventListener("astro:page-load", initializeSpheres);
+</script>
