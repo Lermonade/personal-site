@@ -11,7 +11,7 @@ import SmallArrowButton from "../../components/SmallArrowButton.astro";
 <Layout>
   <SpaceBackground>
     <WindowGrid>
-      <Window name="Introduction" width={2}>
+      <Window name="Introduction" width={2} mobileWidth={1} removeAtWidth={4}>
         <div class="introduction">
           <p>
             I'm an intended Electrical Engineering student at Purdue exploring
@@ -176,7 +176,12 @@ import SmallArrowButton from "../../components/SmallArrowButton.astro";
         }
       </style>
 
-      <Window name="Purdue Space Program: Active Controls" width={2}>
+      <Window
+        name="PSP: Active Controls"
+        width={2}
+        mobileWidth={1}
+        removeAtWidth={4}
+      >
         <div class="spotlight">
           <div class="content">
             <div class="header">
@@ -284,6 +289,32 @@ import SmallArrowButton from "../../components/SmallArrowButton.astro";
         .spotlight .picture:hover {
           transform: scale(1.25);
         }
+
+        @media (max-width: 600px) {
+          .spotlight {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+          }
+
+          .spotlight .content {
+            padding-right: 0px;
+          }
+
+          .spotlight .content .spacer {
+            height: 1rem;
+            width: 100%;
+          }
+
+          .imageBox {
+            height: auto;
+            width: 100%;
+            aspect-ratio: 1.5;
+
+            margin-top: 1.7rem;
+          }
+        }
       </style>
 
       <Window name="Awards and Honors" width={1} height={2}>
@@ -367,7 +398,12 @@ import SmallArrowButton from "../../components/SmallArrowButton.astro";
         }
       </style>
 
-      <Window name="OATS: Orbital Analysis Toolset" width={2}>
+      <Window
+        name="OATS: Orbital Analysis Toolset"
+        width={2}
+        mobileWidth={1}
+        removeAtWidth={4}
+      >
         <div class="spotlight">
           <div class="content">
             <div class="header">
@@ -489,7 +525,12 @@ import SmallArrowButton from "../../components/SmallArrowButton.astro";
         }
       </style>
 
-      <Window name="ES@P: Hesitation" width={2}>
+      <Window
+        name="ES@P: Hesitation"
+        width={2}
+        mobileWidth={1}
+        removeAtWidth={4}
+      >
         <div class="spotlight">
           <div class="content">
             <div class="header">
@@ -519,11 +560,16 @@ import SmallArrowButton from "../../components/SmallArrowButton.astro";
         </div>
       </Window>
 
-      <Window name="VIP: BoilerBots" width={2}>
+      <Window
+        name="VIP: BoilerBots"
+        width={2}
+        mobileWidth={1}
+        removeAtWidth={4}
+      >
         <div class="spotlight">
           <div class="content">
             <div class="header">
-              <h4>PURDUE VERTICALLY INTEGRATED PROJECTS</h4>
+              <h4>VERTICALLY INTEGRATED PROJECTS</h4>
               <h4>2026/NOW</h4>
             </div>
             <h3>Student Researcher</h3>
@@ -549,7 +595,7 @@ import SmallArrowButton from "../../components/SmallArrowButton.astro";
         </div>
       </Window>
 
-      <Window name="FiveHive" width={2}>
+      <Window name="FiveHive" width={2} mobileWidth={1} removeAtWidth={4}>
         <div class="spotlight">
           <div class="content">
             <div class="header">
@@ -597,8 +643,7 @@ import SmallArrowButton from "../../components/SmallArrowButton.astro";
           </p>
           <p class="bottomParagraph">
             It was a very fun experience, so I expect to volunteer next year as
-            well. I love the sticker designs as well, they are very fun to
-            collect.
+            well.
           </p>
 
           <div class="spacer" />
@@ -662,15 +707,26 @@ import SmallArrowButton from "../../components/SmallArrowButton.astro";
         }
 
         .volunteering .spacer {
-          height: 100%;
+          height: 1.25rem;
         }
 
         .volunteering .bottomParagraph {
           margin-top: 0.4rem;
         }
+
+        @media (max-width: 600px) {
+          .volunteering .imageBox {
+            margin-top: 0px;
+          }
+        }
       </style>
 
-      <Window name="FRC Team 127: Bluetonium" width={2}>
+      <Window
+        name="FRC Team 127: Bluetonium"
+        width={2}
+        mobileWidth={1}
+        removeAtWidth={4}
+      >
         <div class="spotlight">
           <div class="content">
             <div class="header">

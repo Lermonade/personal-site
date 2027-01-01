@@ -27,14 +27,16 @@
   }
 
   @media (max-width: 1000px) {
-    .window-grid :global(.window[data-width="3"]) {
+    .window-grid :global(.window[data-remove-at-width="2"][data-width="3"]) {
       display: none;
     }
   }
 
   @media (max-width: 600px) {
-    .window-grid :global(.window[data-width="2"]),
-    .window-grid :global(.window[data-width="3"]) {
+    .window-grid
+      :global(
+        .window[data-remove-at-width="1"]:is([data-width="2"], [data-width="3"])
+      ) {
       display: none;
     }
   }
