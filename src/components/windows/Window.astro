@@ -6,7 +6,10 @@ interface Props {
   decorated?: boolean;
   padding?: boolean;
   removeAtWidth?: number; // Overrides the typical removal width.
+  tabletWidth?: number;
   mobileWidth?: number;
+  tabletHeight?: number;
+  mobileHeight?: number;
 }
 
 const {
@@ -16,7 +19,10 @@ const {
   decorated = true,
   padding = true,
   removeAtWidth = width - 1,
-  mobileWidth = width,
+  tabletWidth = width,
+  mobileWidth = tabletWidth,
+  tabletHeight = height,
+  mobileHeight = tabletHeight,
 } = Astro.props;
 ---
 
@@ -24,7 +30,7 @@ const {
   class:list={["window", { decorated }]}
   data-width={width}
   data-remove-at-width={removeAtWidth}
-  style={`--windowWidth: ${width}; --windowHeight: ${height}; --mobileWindowWidth: ${mobileWidth};`}
+  style={`--windowWidth: ${width}; --windowHeight: ${height}; --tabletWindowWidth: ${tabletWidth}; --mobileWindowWidth: ${mobileWidth}; --tabletWindowHeight: ${tabletHeight}; --mobileWindowHeight: ${mobileHeight};`}
 >
   {decorated && (
     <div class="windowHeader">
@@ -92,11 +98,5 @@ const {
 
   .paddedContent {
     padding: 16px;
-  }
-
-  @media (max-width: 600px) {
-    .window {
-      grid-column: span var(--mobileWindowWidth);
-    }
   }
 </style>

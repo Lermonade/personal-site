@@ -25,7 +25,7 @@ import NavigationChart from "../components/three_js/Scenes/NavigationChart.astro
           </div>
           <hr />
           <div class="title">
-            <h2>Hellooo!! I'm Silas Lovett,</h2>
+            <h1>Hellooo!! I'm Silas Lovett,</h1>
           </div>
           <!--<p>Hellooo!! I'm Silas, an aspiring Electrical Engineer @ Purdue!</p>-->
 
@@ -51,7 +51,7 @@ import NavigationChart from "../components/three_js/Scenes/NavigationChart.astro
           </div>
           <hr />
           <div class="title">
-            <h2>Hellooo!! I'm Silas Lovett,</h2>
+            <h1>Hellooo!! I'm Silas Lovett,</h1>
           </div>
           <div class="spacer"></div>
           <p class="paragraph">
@@ -452,7 +452,16 @@ import NavigationChart from "../components/three_js/Scenes/NavigationChart.astro
         }
       </style>
 
-      <Window name="Orbital Analysis Toolset (OATS)" width={3} height={2}>
+      <Window
+        name="Orbital Analysis Toolset (OATS)"
+        width={3}
+        tabletWidth={2}
+        tabletHeight={3}
+        mobileWidth={1}
+        mobileHeight={3}
+        height={2}
+        removeAtWidth={4}
+      >
         <div class="projectSpotlight">
           <div class="projectSpotlightLeft">
             <div class="topDescription">
@@ -463,16 +472,30 @@ import NavigationChart from "../components/three_js/Scenes/NavigationChart.astro
                 large object populations for orbital debris and constellation
                 modelling.
               </p>
+              <p class="secondDesc">
+                I am currently focused on programming the UI, project
+                management, and 3D visualization. Moving forward, I will work on
+                the physics simulation side of the project.
+              </p>
               <p class="includes">Current Features:</p>
               <ul class="features">
                 <li>Flexible, customizable panel-based UI</li>
                 <li>Optimized OpenGL visualizations</li>
                 <li>50,000+ directly editable objects</li>
+                <li>Custom multi-channel console system</li>
                 <li>Project saving and loading</li>
                 <li>Color themes and layout management</li>
               </ul>
             </div>
-            <ArrowButton href="/portfolio" text="Learn More" />
+            <div class="buttonBox">
+              <ArrowButton
+                href="/portfolio"
+                text="Project Page"
+                maxWidth="200px"
+                inverted
+              />
+              <ArrowButton href="/portfolio" text="Writeup" maxWidth="200px" />
+            </div>
           </div>
           <div class="projectSpotlightRight">
             <video class="projectPicture" autoplay muted loop playsinline>
@@ -495,9 +518,11 @@ import NavigationChart from "../components/three_js/Scenes/NavigationChart.astro
         .projectSpotlightLeft {
           width: 50%;
           height: 100%;
-          padding-right: 32px;
-          padding-top: 8px;
+          padding-right: 24px;
+          padding-top: 2px;
           padding-bottom: 2px;
+
+          gap: 0px;
 
           display: flex;
           flex-direction: column;
@@ -513,20 +538,35 @@ import NavigationChart from "../components/three_js/Scenes/NavigationChart.astro
           flex-direction: column;
         }
 
-        .projectSpotlightLeft h1 {
-          line-height: 2.5rem;
+        .projectSpotlightLeft .projectDesc {
+          margin-top: 1.2rem;
+          padding-left: 3px;
         }
 
-        .projectSpotlightLeft .projectDesc {
-          margin-top: 1.5rem;
+        .projectSpotlightLeft .secondDesc {
+          margin-top: 0.5rem;
+          padding-left: 3px;
         }
 
         .projectSpotlightLeft .features {
-          padding-left: 20px;
+          padding-left: 23px;
         }
 
         .projectSpotlightLeft .includes {
           margin-top: 1rem;
+          padding-left: 3px;
+        }
+
+        .buttonBox {
+          width: 100%;
+          height: auto;
+
+          gap: 16px;
+
+          display: flex;
+          flex-direction: row;
+          justify-content: flex-start;
+          align-items: center;
         }
 
         .projectSpotlightRight {
@@ -553,11 +593,50 @@ import NavigationChart from "../components/three_js/Scenes/NavigationChart.astro
         .projectSpotlightRight:hover .projectPicture {
           filter: grayscale(0%);
         }
+
+        @media (max-width: 1000px) {
+          .projectSpotlight {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+          }
+
+          .projectSpotlightLeft {
+            width: 100%;
+            height: auto;
+
+            padding-right: 0px;
+            padding-top: 0px;
+            padding-bottom: 32px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+          }
+
+          .buttonBox {
+            width: 100%;
+            height: auto;
+
+            gap: 16px;
+
+            margin-top: 1.2rem;
+          }
+
+          .projectSpotlightRight {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1.5;
+            padding-left: 0px;
+          }
+        }
       </style>
 
-      <Window name="Three-Body Simulation" width={1}>
+      <!--<Window name="Three-Body Simulation" width={1}>
         <p>Coming Soon!</p>
-      </Window>
+      </Window>-->
     </WindowGrid>
   </SpaceBackground>
 </Layout>

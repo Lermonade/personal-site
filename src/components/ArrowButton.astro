@@ -4,13 +4,14 @@ interface Props {
   text: string;
   target?: string;
   maxWidth?: string;
+  inverted?: boolean;
 }
 
-const { href, text, target, maxWidth = "none" } = Astro.props;
+const { href, text, target, maxWidth = "none", inverted = false } = Astro.props;
 ---
 
 <a
-  class="arrowButton"
+  class:list={["arrowButton", { inverted }]}
   href={href}
   target={target}
   rel={target === "_blank" ? "noopener noreferrer" : undefined}
@@ -47,5 +48,16 @@ const { href, text, target, maxWidth = "none" } = Astro.props;
 
   .arrowButton:hover .arrow {
     transform: scale(1.4) translateX(5px);
+  }
+
+  /* Inverted */
+  .arrowButton.inverted {
+    border: 2px solid #000;
+    background: #000;
+    color: #fff;
+  }
+
+  .arrowButton.inverted .arrow {
+    filter: brightness(0) invert(1);
   }
 </style>

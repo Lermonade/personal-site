@@ -75,6 +75,9 @@ const isActive = (path: string) =>
     z-index: 100;
 
     overflow-x: clip;
+
+    max-width: 3840px;
+    margin: 0 auto;
   }
 
   .navbar a {
@@ -309,16 +312,16 @@ const isActive = (path: string) =>
   }
 
   /* Begin scaling at 1300px */
-  @media (max-width: 1300px) {
+  @media (max-width: 1500px) {
     .navbar {
       padding: 0 clamp(32px, calc(112.5vw - 1170px), 292.5px);
     }
   }
 
   /* Continue scaling toward 800px */
-  @media (max-width: 1200px) {
+  @media (max-width: 1400px) {
     .navbar {
-      padding: 0 clamp(32px, calc(29vw - 168px), 180px);
+      padding: 0 clamp(32px, calc(37vw - 264px), 180px);
     }
   }
 </style>
